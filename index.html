@@ -32,9 +32,14 @@ atten.addEventListener("keyup", () => {
             alert("Attendance Should Be Less Than 32");
             atten.value = "";
         }
-        if(Number(atten.value<0)){
+        if(Number(atten.value)<0){
             alert("Attendence Number Should Be Positive")
             atten.value = "";
+        }
+        if(Number(atten.value)<25){
+            result.innerText="43.75";
+            per.innerText="78.13%";  
+            return   
         }
     const attenval = Number(atten.value);
 
