@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>     \* {         margin: 0;         padding: 0;         box-sizing: border-box;         font-family: Arial, sans-serif;     }      body {         min-height: 100vh;         display: flex;         justify-content: center;         align-items: center;         background: linear-gradient(135deg, #667eea, #764ba2);     }      .container {         width: 350px;         padding: 30px;         background: white;         border-radius: 15px;         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);         text-align: center;     }      h2 {         color: #333;         margin: 20px 0 10px;     }      label {         display: block;         text-align: left;         margin-bottom: 8px;         font-weight: bold;         color: #444;     }      input {         width: 100%;         padding: 12px;         border: 2px solid #ddd;         border-radius: 8px;         outline: none;         font-size: 16px;         transition: 0.3s;     }      input\:focus {         border-color: #667eea;         box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);     }      h4 {         padding: 15px;         margin-top: 10px;         background: #f0f2ff;         color: #5a4fcf;         border-radius: 8px;         font-size: 22px;     }      #per {         background: #e6f9ed;         color: #159447;         font-size: 26px;         font-weight: bold;     } </style>
+
+</head>
+<body>
+<div class="container">
+
+    <h2>Attendance Calculator</h2>
+
+    <label>Attendance:</label>
+    <input type="number" id="atten" placeholder="Enter Attendance">
+
+    <h2>Result</h2>
+    <h4 id="result">0</h4>
+
+    <h2>Percentage</h2>
+    <h4 id="per">0%</h4>
+
+</div>
+</body>
+<script>
+const atten = document.getElementById("atten");
+atten.addEventListener("keyup", () => {
+    const result = document.getElementById("result");
+    const per = document.getElementById("per");
+        if (Number(atten.value) > 32) {
+            alert("Attendance Should Be Less Than 32");
+            atten.value = "";
+        }
+        if(Number(atten.value<0)){
+            alert("Attendence Number Should Be Positive")
+            atten.value = "";
+        }
+    const attenval = Number(atten.value);
+
+    let marks = (attenval * 56) / 32;
+    result.innerText = marks.toFixed(2);
+  
+    per.innerText = ((marks / 56) * 100).toFixed(2) + "%";
+});
+</script>
+</html>
